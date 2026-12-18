@@ -178,3 +178,22 @@
     font-size: 16px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Hauteur des créneaux proportionnelle à leur durée
+   (--h = durée en heures, définie en inline sur chaque .time-slot)
+   Hauteur = h × 1 heure + (h − 1) × marge entre créneaux, pour que
+   2 créneaux d'1h empilés = 1 créneau de 2h, dans les deux tracks.
+   Uniquement en desktop : en mobile les tracks sont empilés.
+   ------------------------------------------------------------------ */
+@media (min-width: 992px) {
+  .program-schedule {
+    --hour-height: 130px;  /* hauteur d'1 heure : à ajuster */
+    --slot-gap: 20px;      /* = margin-bottom de .time-slot */
+  }
+
+  .time-slot[style*="--h"] {
+    min-height: calc(var(--h) * var(--hour-height) + (var(--h) - 1) * var(--slot-gap));
+    align-items: center;
+  }
+}
